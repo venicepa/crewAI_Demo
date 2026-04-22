@@ -1,0 +1,27 @@
+analysis_task:
+  description: >
+    1. 使用 DirectoryReadTool 列出專案目錄下的所有 Java 檔案。
+    2. 尋找位於 src/main/java 下的核心業務邏輯。
+    3. 使用 FileReadTool 讀取關鍵檔案內容。
+    4. 根據程式碼邏輯，撰寫一個標準的 Cucumber .feature 檔案。
+  expected_output: >
+    包含 Feature 名稱、場景 (Scenario) 以及 Given/When/Then 步驟的 Gherkin 文件。
+  agent: requirement_analyst
+  output_file: output/test_scenario.feature  # <--- 強制產出 feature 檔
+
+coding_task:
+  description: >
+    根據上一步產出的 Feature 內容，撰寫對應的 Java Step Definition 代碼。
+    請確保代碼符合 JUnit 與 Cucumber 的標準註解規範。
+  expected_output: >
+    完整的 Java 類別程式碼。
+  agent: java_developer
+  output_file: output/StepDefinitions.java   # <--- 強制產出 Java 實作檔
+
+review_task:
+  description: >
+    審查前面產出的 Feature 與 Java 代碼並提供最終核准的報告。
+  expected_output: >
+    一份包含核准意見或修改建議的審核報告。
+  agent: qa_reviewer
+  output_file: output/final_review_report.md # <--- 強制產出 QA 報告
